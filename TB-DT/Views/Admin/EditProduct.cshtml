@@ -1,0 +1,83 @@
+@model Product
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<h2><i class="bi bi-pencil"></i> Sửa sản phẩm</h2>
+<hr>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="Id" value="@Model.Id">
+                    <input type="hidden" name="CreatedAt" value="@Model.CreatedAt">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Tên sản phẩm *</label>
+                        <input type="text" name="Name" class="form-control" value="@Model.Name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Mô tả</label>
+                        <textarea name="Description" class="form-control" rows="3">@Model.Description</textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Giá *</label>
+                            <input type="number" name="Price" class="form-control" value="@Model.Price" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Số lượng *</label>
+                            <input type="number" name="Stock" class="form-control" value="@Model.Stock" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Danh mục *</label>
+                        <select name="CategoryId" class="form-select" required>
+                            @foreach (var category in ViewBag.Categories as List<Category>)
+                            {
+                                <option value="@category.Id" selected="@(category.Id == Model.CategoryId)">
+                                    @category.Name
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Upload ảnh (tùy chọn)</label>
+                        <input type="file" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                        <small class="text-muted">Chọn ảnh mới nếu muốn thay (jpg, jpeg, png, webp)</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">URL hình ảnh (tùy chọn)</label>
+                        <input type="text" name="Image" class="form-control" value="@Model.Image">
+                        <small class="text-muted">Nếu không upload và không sửa URL, sẽ giữ nguyên ảnh hiện tại</small>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <div class="mb-3">
+                            <label class="form-label d-block">Ảnh hiện tại</label>
+                            <img src="@Model.Image" alt="Ảnh hiện tại" class="img-thumbnail" style="max-height:180px;">
+                        </div>
+                    }
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Cập nhật
+                        </button>
+                        <a href="@Url.Action("Products", "Admin")" class="btn btn-secondary">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

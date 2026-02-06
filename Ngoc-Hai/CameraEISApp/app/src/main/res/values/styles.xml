@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme -->
+    <style name="Theme.CameraEIS" parent="Theme.Material3.DayNight">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@android:color/system_accent1_600</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@android:color/system_accent2_600</item>
+        <item name="colorOnSecondary">@android:color/black</item>
+        <!-- Status bar color -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Navigation bar color -->
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+
+    <!-- No Action Bar theme for camera activity -->
+    <style name="Theme.CameraEIS.NoActionBar" parent="Theme.CameraEIS">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- Full screen theme for camera -->
+    <style name="Theme.CameraEIS.FullScreen" parent="Theme.CameraEIS.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+
+    <!-- Camera control buttons -->
+    <style name="CameraButton" parent="Widget.Material3.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="backgroundTint">@android:color/system_accent1_600</item>
+        <item name="android:layout_margin">8dp</item>
+    </style>
+
+    <!-- EIS Switch -->
+    <style name="EISSwitch" parent="Widget.Material3.CompoundButton.Switch">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">12sp</item>
+        <item name="thumbTint">@android:color/system_accent1_600</item>
+        <item name="trackTint">@android:color/white</item>
+    </style>
+
+    <!-- Camera overlay text -->
+    <style name="CameraOverlayText" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:shadowColor">@android:color/black</item>
+        <item name="android:shadowDx">1</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">2</item>
+    </style>
+</resources>
+
+
+
+
+
+
+
+
+

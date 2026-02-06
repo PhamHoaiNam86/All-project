@@ -1,0 +1,68 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.about-us-section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.about-us-title h2 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #006838;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.about-us-logo img {
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.about-us-description p {
+    font-size: 1.2rem;
+    color: #555;
+    line-height: 1.5;
+    margin: 0 auto;
+    width: 80%;
+}
+
+.about-us-content {
+    margin-left: 100px;
+    margin-right: 100px;
+}
+
+.company-history-title h4 {
+    font-weight: bold;
+    color: #006838;
+    text-transform: uppercase;
+}
+
+.vision-title h4 {
+    font-weight: bold;
+    color: #006838;
+    text-transform: uppercase;
+}
+
+.mission-title h4 {
+    font-weight: bold;
+    color: #006838;
+    text-transform: uppercase;
+}
+
+.core-values-title h4 {
+    font-weight: bold;
+    color: #006838;
+    text-transform: uppercase;
+}
+
+.field-of-activity-title h4 {
+    font-weight: bold;
+    color: #006838;
+    text-transform: uppercase;
+}

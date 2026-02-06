@@ -1,0 +1,97 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-box-seam"></i> Quản lý sản phẩm</h2>
+    <a href="@Url.Action("CreateProduct", "Admin")" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Thêm sản phẩm
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Tồn kho</th>
+                <th>Ngày tạo</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.Id</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="@product.Image" alt="@product.Name" style="width: 50px; height: 50px; object-fit: cover;" class="me-2">
+                            <strong>@product.Name</strong>
+                        </div>
+                    </td>
+                    <td>@product.Category?.Name</td>
+                    <td>@product.Price.ToString("N0") đ</td>
+                    <td>
+                        @if (product.Stock > 10)
+                        {
+                            <span class="badge bg-success">@product.Stock</span>
+                        }
+                        else if (product.Stock > 0)
+                        {
+                            <span class="badge bg-warning">@product.Stock</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">@product.Stock</span>
+                        }
+                    </td>
+                    <td>@product.CreatedAt.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a href="@Url.Action("EditProduct", "Admin", new { id = product.Id })" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <button onclick="deleteProduct(@product.Id)" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-4">
+    @await Html.PartialAsync("_Pagination")
+</div>
+
+@section Scripts {
+<script>
+function deleteProduct(id) {
+    if (confirm('Bạn có chắc muốn xóa sản phẩm này?')) {
+        $.post('@Url.Action("DeleteProduct", "Admin")', { id: id }, function() {
+            location.reload();
+        });
+    }
+}
+</script>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

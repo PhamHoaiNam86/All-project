@@ -1,0 +1,110 @@
+[
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\drawable_ic_eis.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\drawable\\ic_eis.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\layout_fragment_camera.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\layout\\fragment_camera.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/drawable-v24_ic_launcher_foreground.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/drawable-v24/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/layout_activity_main.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/drawable_camera_controls_bg.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/drawable/camera_controls_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\drawable_recording_bg.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\drawable\\recording_bg.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/drawable_ic_recording.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/drawable/ic_recording.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/xml_backup_rules.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\drawable-v24_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\drawable-v24\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\xml_file_paths.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\xml\\file_paths.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\drawable_camera_controls_bg.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\drawable\\camera_controls_bg.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/drawable_recording_bg.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/drawable/recording_bg.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/xml_file_paths.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/xml/file_paths.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\drawable_ic_camera.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\drawable\\ic_camera.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\drawable_ic_recording.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\drawable\\ic_recording.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/xml_data_extraction_rules.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/drawable_ic_video.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/drawable/ic_video.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/drawable_ic_eis.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/drawable/ic_eis.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-merged_res-44:\\drawable_ic_video.xml.flat",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\drawable\\ic_video.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-merged_res-44:/drawable_ic_camera.xml.flat",
+        "source": "com.example.cameraeis.app-main-45:/drawable/ic_camera.xml"
+    }
+]

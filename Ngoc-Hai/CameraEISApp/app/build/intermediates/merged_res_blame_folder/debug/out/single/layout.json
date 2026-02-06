@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.cameraeis.app-mergeDebugResources-43:/layout/activity_main.xml",
+        "source": "com.example.cameraeis.app-main-46:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-mergeDebugResources-43:/layout/fragment_camera.xml",
+        "source": "com.example.cameraeis.app-main-46:/layout/fragment_camera.xml"
+    }
+]

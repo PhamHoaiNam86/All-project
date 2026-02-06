@@ -1,0 +1,159 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{72130071-0D22-D42A-C8DF-7D7B23833E72}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <NoStandardLibraries>false</NoStandardLibraries>
+    <AssemblyName>ConsoleApplication</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace>ThietBiDienTu</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".gitignore" />
+    <None Include=".vs\slnx.sqlite" />
+    <None Include=".vs\tasks.vs.json" />
+    <None Include=".vs\TB-DT.slnx\FileContentIndex\43c58b9d-93a9-459d-b219-1435f306fb47.vsidx" />
+    <None Include=".vs\TB-DT.slnx\v18\.wsuo" />
+    <None Include=".vs\TB-DT.slnx\v18\DocumentLayout.backup.json" />
+    <None Include=".vs\TB-DT.slnx\v18\DocumentLayout.json" />
+    <None Include=".vs\TB-DT\CopilotIndices\18.0.981.45449\CodeChunks.db" />
+    <None Include=".vs\TB-DT\CopilotIndices\18.0.981.45449\SemanticSymbols.db" />
+    <None Include=".vs\VSWorkspaceState.json" />
+    <None Include="appsettings.json" />
+    <None Include="CAI_DAT_DOTNET.md" />
+    <None Include="chay.bat" />
+    <None Include="chay.ps1" />
+    <None Include="CHAY_DU_AN.md" />
+    <None Include="Database\HUONG_DAN_IMPORT.md" />
+    <None Include="Database\HUONG_DAN_VNPAY.md" />
+    <None Include="Database\IMPORT_PHPMYADMIN.md" />
+    <None Include="Properties\launchSettings.json" />
+    <None Include="publish\appsettings.json" />
+    <None Include="publish\ThietBiDienTu.deps.json" />
+    <None Include="publish\ThietBiDienTu.runtimeconfig.json" />
+    <None Include="publish\ThietBiDienTu.staticwebassets.endpoints.json" />
+    <None Include="publish\web.config" />
+    <None Include="QUICK_START.md" />
+    <None Include="README.md" />
+    <None Include="Views\Admin\Categories.cshtml" />
+    <None Include="Views\Admin\ChatHistory.cshtml" />
+    <None Include="Views\Admin\CreateCategory.cshtml" />
+    <None Include="Views\Admin\CreateProduct.cshtml" />
+    <None Include="Views\Admin\EditCategory.cshtml" />
+    <None Include="Views\Admin\EditProduct.cshtml" />
+    <None Include="Views\Admin\EditUser.cshtml" />
+    <None Include="Views\Admin\Index.cshtml" />
+    <None Include="Views\Admin\OrderDetail.cshtml" />
+    <None Include="Views\Admin\Orders.cshtml" />
+    <None Include="Views\Admin\Products.cshtml" />
+    <None Include="Views\Admin\Revenue.cshtml" />
+    <None Include="Views\Admin\Users.cshtml" />
+    <None Include="Views\Auth\Login.cshtml" />
+    <None Include="Views\Auth\Register.cshtml" />
+    <None Include="Views\Cart\Checkout.cshtml" />
+    <None Include="Views\Cart\Index.cshtml" />
+    <None Include="Views\Cart\OrderHistory.cshtml" />
+    <None Include="Views\Home\Index.cshtml" />
+    <None Include="Views\Home\ProductDetail.cshtml" />
+    <None Include="Views\Shared\_Layout.cshtml" />
+    <None Include="Views\Shared\_Pagination.cshtml" />
+    <None Include="Views\_ViewImports.cshtml" />
+    <None Include="Views\_ViewStart.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="CHAY_NGAY.txt" />
+    <Content Include="CHAY_NHANH.txt" />
+    <Content Include="Database\thietbidientudb_complete.sql" />
+    <Content Include="Database\UPDATE_VNPAY.sql" />
+    <Content Include="images\default-product.jpg.txt" />
+    <Content Include="images\slides\1.jpg" />
+    <Content Include="images\slides\2.jpg" />
+    <Content Include="images\slides\3.jpg" />
+    <Content Include="images\slides\4.jpg" />
+    <Content Include="publish\Microsoft.EntityFrameworkCore.Abstractions.dll" />
+    <Content Include="publish\Microsoft.EntityFrameworkCore.dll" />
+    <Content Include="publish\Microsoft.EntityFrameworkCore.Relational.dll" />
+    <Content Include="publish\MySqlConnector.dll" />
+    <Content Include="publish\Pomelo.EntityFrameworkCore.MySql.dll" />
+    <Content Include="publish\ThietBiDienTu.dll" />
+    <Content Include="publish\ThietBiDienTu.exe" />
+    <Content Include="publish\ThietBiDienTu.pdb" />
+    <Content Include="publish\wwwroot\css\chatbox.css" />
+    <Content Include="publish\wwwroot\images\slides\1.jpg" />
+    <Content Include="publish\wwwroot\images\slides\2.jpg" />
+    <Content Include="publish\wwwroot\images\slides\3.jpg" />
+    <Content Include="publish\wwwroot\images\slides\4.jpg" />
+    <Content Include="publish\wwwroot\js\chatbox.js" />
+    <Content Include="publish\wwwroot\uploads\products\1d18d968-c808-48ec-941f-7ea63caffbeb.png" />
+    <Content Include="publish\wwwroot\uploads\products\f12b3690-f2fe-4c84-b164-eef6e2e4aace.png" />
+    <Content Include="wwwroot\css\chatbox.css" />
+    <Content Include="wwwroot\images\slides\1.jpg" />
+    <Content Include="wwwroot\images\slides\2.jpg" />
+    <Content Include="wwwroot\images\slides\3.jpg" />
+    <Content Include="wwwroot\images\slides\4.jpg" />
+    <Content Include="wwwroot\js\chatbox.js" />
+    <Content Include="wwwroot\uploads\products\1d18d968-c808-48ec-941f-7ea63caffbeb.png" />
+    <Content Include="wwwroot\uploads\products\f12b3690-f2fe-4c84-b164-eef6e2e4aace.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\AuthController.cs" />
+    <Compile Include="Controllers\CartController.cs" />
+    <Compile Include="Controllers\ChatController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\PaymentController.cs" />
+    <Compile Include="Data\AppDbContext.cs" />
+    <Compile Include="Helpers\SessionHelper.cs" />
+    <Compile Include="Helpers\VnPayLibrary.cs" />
+    <Compile Include="Models\CartItem.cs" />
+    <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\ChatHistory.cs" />
+    <Compile Include="Models\Order.cs" />
+    <Compile Include="Models\OrderDetail.cs" />
+    <Compile Include="Models\Product.cs" />
+    <Compile Include="Models\User.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include=".vs\TB-DT.slnx\copilot-chat\e1e59551\sessions\" />
+    <Folder Include=".vs\ThietBiDienTu.slnx\copilot-chat\e1e59551\sessions\" />
+    <Folder Include=".vs\ThietBiDienTu.slnx\v18\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSHARP.Targets" />
+  <ProjectExtensions>
+    <VisualStudio AllowExistingFolder="true" />
+  </ProjectExtensions>
+</Project>

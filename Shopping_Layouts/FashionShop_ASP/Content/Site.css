@@ -1,0 +1,54 @@
+/* Site-specific styles */
+body {
+    font-family: 'Arial', sans-serif;
+}
+
+.navbar-nav > li > a {
+    color: #333 !important;
+}
+
+.navbar-nav > li > a:hover {
+    color: #007bff !important;
+    background-color: transparent !important;
+}
+
+.footer {
+    background-color: #f8f9fa;
+    padding: 40px 0;
+    margin-top: 50px;
+}
+
+.content {
+    padding: 50px 0;
+}
+
+.banner {
+    background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.banner h1 {
+    color: white;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.product-item {
+    transition: transform 0.3s ease;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+

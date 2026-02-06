@@ -1,0 +1,95 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+}
+
+<h2><i class="bi bi-clock-history"></i> Lịch sử đơn hàng</h2>
+<hr>
+
+@if (Model.Any())
+{
+    @foreach (var order in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>Đơn hàng #@order.Id</strong> - @order.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                    <br>
+                    <small>
+                        <i class="bi bi-credit-card"></i> 
+                        @(order.PaymentMethod == PaymentMethod.VNPay ? "VNPay" : "COD")
+                        @if (order.PaymentStatus == PaymentStatus.Paid)
+                        {
+                            <span class="badge bg-success">Đã thanh toán</span>
+                        }
+                        else if (order.PaymentStatus == PaymentStatus.Failed)
+                        {
+                            <span class="badge bg-danger">Thanh toán thất bại</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">Chờ thanh toán</span>
+                        }
+                    </small>
+                </div>
+                <div>
+                    @switch (order.Status)
+                    {
+                        case OrderStatus.Pending:
+                            <span class="badge bg-warning">Chờ xử lý</span>
+                            break;
+                        case OrderStatus.Confirmed:
+                            <span class="badge bg-info">Đã xác nhận</span>
+                            break;
+                        case OrderStatus.Shipping:
+                            <span class="badge bg-primary">Đang giao</span>
+                            break;
+                        case OrderStatus.Completed:
+                            <span class="badge bg-success">Hoàn thành</span>
+                            break;
+                        case OrderStatus.Cancelled:
+                            <span class="badge bg-danger">Đã hủy</span>
+                            break;
+                    }
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <p><strong>Người nhận:</strong> @order.CustomerName</p>
+                        <p><strong>SĐT:</strong> @order.CustomerPhone</p>
+                        <p><strong>Địa chỉ:</strong> @order.CustomerAddress</p>
+                        @if (!string.IsNullOrEmpty(order.Notes))
+                        {
+                            <p><strong>Ghi chú:</strong> @order.Notes</p>
+                        }
+                        @if (!string.IsNullOrEmpty(order.PaymentTransactionId))
+                        {
+                            <p><strong>Mã GD VNPay:</strong> @order.PaymentTransactionId</p>
+                        }
+                        @if (order.PaymentDate.HasValue)
+                        {
+                            <p><strong>Ngày thanh toán:</strong> @order.PaymentDate.Value.ToString("dd/MM/yyyy HH:mm")</p>
+                        }
+                        <hr>
+                        <strong>Sản phẩm:</strong>
+                        <ul class="list-unstyled">
+                            @foreach (var detail in order.OrderDetails ?? new List<OrderDetail>())
+                            {
+                                <li>@detail.Product?.Name - SL: @detail.Quantity - @detail.Price.ToString("N0") đ</li>
+                            }
+                        </ul>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <h4 class="text-danger">@order.TotalAmount.ToString("N0") đ</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-info">Bạn chưa có đơn hàng nào!</div>
+}
+

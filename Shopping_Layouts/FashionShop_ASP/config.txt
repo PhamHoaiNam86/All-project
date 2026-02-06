@@ -1,0 +1,19 @@
+Fashion Shop ASP.NET Configuration
+==================================
+
+Current Settings:
+- Port: 8086
+- Framework: .NET Framework 4.7.2
+- MVC Version: 5.2.7
+
+To change port:
+1. Open FashionShop.csproj
+2. Find: <IISUrl>http://localhost:8086/</IISUrl>
+3. Replace with your desired port
+4. Save and restart Visual Studio
+
+Database Connection (if needed):
+- MySQL Port: 3309 (as mentioned by user)
+
+Note: Make sure the port you choose is not being used by other applications.
+

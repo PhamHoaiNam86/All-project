@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- Camera Preview -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/camera_preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:scaleType="fillCenter"
+        app:implementationMode="compatible" />
+
+    <!-- Camera Controls Overlay -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/camera_overlay_bg">
+
+        <!-- EIS Toggle Container - Top Right -->
+        <LinearLayout
+            android:id="@+id/eis_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#CC000000"
+            android:padding="8dp"
+            android:elevation="8dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="16dp">
+
+            <!-- EIS Icon -->
+            <ImageView
+                android:id="@+id/eis_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_eis"
+                android:tint="@android:color/white"
+                android:contentDescription="@string/eis_toggle_hint"
+                android:layout_marginEnd="8dp" />
+
+            <!-- EIS Toggle -->
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/eis_switch"
+                style="@style/EISSwitch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/eis_disabled"
+                android:checked="false"
+                android:textColor="@android:color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- EIS Status Indicator -->
+        <View
+            android:id="@+id/eis_indicator"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@color/eis_off"
+            app:layout_constraintTop_toBottomOf="@id/eis_container"
+            app:layout_constraintStart_toStartOf="@id/eis_container"
+            app:layout_constraintEnd_toEndOf="@id/eis_container"
+            android:layout_marginTop="4dp" />
+
+        <!-- Capture Controls - Bottom Center -->
+        <LinearLayout
+            android:id="@+id/capture_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/camera_controls_bg"
+            android:padding="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="32dp">
+
+            <!-- Photo Capture Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_capture_photo"
+                style="@style/CameraButton"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:text="@string/capture_photo"
+                app:icon="@drawable/ic_camera"
+                app:iconGravity="textStart" />
+
+            <!-- Video Record Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_record_video"
+                style="@style/CameraButton"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:text="@string/start_recording"
+                app:icon="@drawable/ic_video"
+                app:iconGravity="textStart"
+                android:layout_marginStart="16dp" />
+
+        </LinearLayout>
+
+        <!-- Recording Indicator - Top Center -->
+        <LinearLayout
+            android:id="@+id/recording_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/recording_bg"
+            android:padding="8dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="24dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/ic_recording"
+                android:contentDescription="Recording" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/stop_recording"
+                android:textColor="@android:color/white"
+                android:textSize="14sp"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <!-- Message Display - Bottom -->
+        <TextView
+            android:id="@+id/message_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:background="@color/camera_button_bg"
+            android:padding="8dp"
+            android:text=""
+            app:layout_constraintBottom_toTopOf="@id/capture_controls"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Debug Info - Top Left (có thể ẩn trong release) -->
+        <TextView
+            android:id="@+id/debug_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:background="#CC000000"
+            android:padding="10dp"
+            android:text="Camera: Initializing..."
+            android:visibility="visible"
+            android:elevation="8dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="24dp"
+            android:layout_marginStart="16dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>
+
+
+
+
+
+

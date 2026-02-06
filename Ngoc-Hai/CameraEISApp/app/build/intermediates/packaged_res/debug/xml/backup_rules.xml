@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Include app settings and user preferences -->
+    <include domain="sharedpref" path="." />
+    <!-- Exclude camera cache and temporary files -->
+    <exclude domain="external" path="CameraEIS/Cache" />
+</full-backup-content>
+
+
+
+
+
+
+
+

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Camera overlay colors -->
+    <color name="camera_overlay_bg">#80000000</color>
+    <color name="camera_button_bg">#CC000000</color>
+    <color name="camera_button_pressed">#AA000000</color>
+
+    <!-- EIS indicator colors -->
+    <color name="eis_on">#FF4CAF50</color>
+    <color name="eis_off">#FF9E9E9E</color>
+</resources>

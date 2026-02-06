@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+  
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+}
+  
+#carouselExampleIndicators .carousel-inner .carousel-item {
+    height: 610px;  
+}
+  
+#carouselExampleIndicators .carousel-inner .carousel-item img {
+    width: 100%;
+    height: 100%;  
+    object-fit: cover;  
+}
+
+.products {
+    width: 80%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 20px 40px; 
+    text-align: center;
+    margin-bottom: 150px;
+}
+
+.products-title h2 {
+    color: #006838;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    padding-top: 20px;
+    padding-bottom: 10px;
+}
+
+.products-description {
+    color: rgb(51, 51, 51);
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 29px;
+}
+
+.products-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; 
+    justify-content: space-between;
+}
+
+.items {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: calc(25% - 20px);
+    text-align: center;
+    margin-bottom: 20px; 
+    height: 300px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.3s ease, transform 0.3s ease; 
+}
+
+.items:hover {
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3); 
+    transform: translateY(-5px); 
+}
+  
+.items-images img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.items-product-name {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #006838;
+    font-family: Arial, sans-serif;
+}
+  
+.items-product-price {
+    color: #006838;
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-family: Arial, sans-serif;
+}
+
+.items-button-button a {
+    display: inline-block;
+    background-color: #006838;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    width: 60%;
+}
+
+.items-button-button a:hover {
+    background-color: #006838;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px); 
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    color: white;
+}

@@ -1,0 +1,145 @@
+.product__detail {
+    display: flex;
+    gap: 20px;
+    padding: 80px 80px; 
+    border-radius: 10px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.product__detail__image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eceff1;
+    border-radius: 10px;
+    margin-right: 40px;
+}
+
+.product__detail__image img {
+    width: 100%; 
+    max-width: 350px; 
+    height: auto; 
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto; 
+}
+
+.product__detail__info {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-detail__name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #006838;
+    margin-bottom: 10px;
+}
+
+.product-detail__price {
+    font-size: 22px;
+    color: #e53935;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.product-detail__size label {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.product-detail__size-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.product-detail__size-options input[type="radio"] {
+    display: none;
+}
+
+.product-detail__size-options label {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.product-detail__size-options input[type="radio"]:checked + label {
+    background-color: #006838;
+    color: #fff;
+    border-color: #006838;
+}
+
+.product-detail__quantity {
+    margin-bottom: 20px;
+}
+
+.product-detail__quantity label {
+    font-size: 16px;
+    font-weight: 600;
+    margin-right: 10px;
+    color: #333;
+}
+
+.product-detail__quantity input[type="number"] {
+    width: 140px;
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.product-detail__note {
+    margin-top: 20px;
+}
+
+.product-detail__note label {
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.product-detail__note textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    resize: none;
+    box-sizing: border-box;
+}
+
+.product-detail__btn {
+    background-color: #006838;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+    width: 100%;
+    max-width: 300px; 
+    margin-top: 20px; 
+}
+
+.product-detail__btn:hover {
+    background-color: #006838;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px); 
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    color: white;
+}

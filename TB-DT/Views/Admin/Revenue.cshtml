@@ -1,0 +1,203 @@
+@{
+    ViewData["Title"] = "Thống kê doanh thu";
+}
+
+<h2><i class="bi bi-graph-up-arrow"></i> Thống kê doanh thu</h2>
+<hr>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-4" id="revenueTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="daily-tab" data-bs-toggle="tab" data-bs-target="#daily" type="button" role="tab">
+            <i class="bi bi-calendar-day"></i> Theo ngày
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="monthly-tab" data-bs-toggle="tab" data-bs-target="#monthly" type="button" role="tab">
+            <i class="bi bi-calendar-month"></i> Theo tháng
+        </button>
+    </li>
+</ul>
+
+<!-- Tab Content -->
+<div class="tab-content" id="revenueTabContent">
+    <!-- Tab theo ngày -->
+    <div class="tab-pane fade show active" id="daily" role="tabpanel">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-calendar-range"></i> Thống kê doanh thu theo ngày</h5>
+            </div>
+            <div class="card-body">
+                <!-- Form lọc theo ngày -->
+                <form method="get" action="@Url.Action("Revenue", "Admin")" class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label">Từ ngày</label>
+                        <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Đến ngày</label>
+                        <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Xem thống kê
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Tổng doanh thu -->
+                <div class="alert alert-info">
+                    <h5 class="mb-0">
+                        <i class="bi bi-cash-stack"></i> Tổng doanh thu: 
+                        <strong>@ViewBag.TotalDailyRevenue?.ToString("N0") đ</strong>
+                    </h5>
+                </div>
+
+                <!-- Bảng thống kê -->
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ngày</th>
+                                <th class="text-end">Số đơn hàng</th>
+                                <th class="text-end">Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var dailyRevenueList = ViewBag.DailyRevenue as System.Collections.IEnumerable;
+                            }
+                            @if (dailyRevenueList != null)
+                            {
+                                bool hasData = false;
+                                @foreach (dynamic item in dailyRevenueList)
+                                {
+                                    hasData = true;
+                                    <tr>
+                                        <td>@item.Date.ToString("dd/MM/yyyy")</td>
+                                        <td class="text-end">@item.OrderCount</td>
+                                        <td class="text-end"><strong>@item.Revenue.ToString("N0") đ</strong></td>
+                                    </tr>
+                                }
+                                @if (!hasData)
+                                {
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted">
+                                            <i class="bi bi-info-circle"></i> Không có dữ liệu trong khoảng thời gian này
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">
+                                        <i class="bi bi-info-circle"></i> Không có dữ liệu
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab theo tháng -->
+    <div class="tab-pane fade" id="monthly" role="tabpanel">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-calendar2-month"></i> Thống kê doanh thu theo tháng</h5>
+            </div>
+            <div class="card-body">
+                <!-- Form lọc theo năm -->
+                <form method="get" action="@Url.Action("Revenue", "Admin")" class="row g-3 mb-4">
+                    <input type="hidden" name="startDate" value="">
+                    <input type="hidden" name="endDate" value="">
+                    <div class="col-md-4">
+                        <label class="form-label">Năm</label>
+                        <select name="year" class="form-select" onchange="this.form.submit()">
+                            @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 5; y--)
+                            {
+                                <option value="@y" selected="@(ViewBag.SelectedYear == y)">@y</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">&nbsp;</label>
+                        <div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-search"></i> Xem thống kê
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Tổng doanh thu -->
+                <div class="alert alert-success">
+                    <h5 class="mb-0">
+                        <i class="bi bi-cash-stack"></i> Tổng doanh thu năm @ViewBag.SelectedYear: 
+                        <strong>@ViewBag.TotalMonthlyRevenue?.ToString("N0") đ</strong>
+                    </h5>
+                </div>
+
+                <!-- Bảng thống kê -->
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Tháng</th>
+                                <th class="text-end">Số đơn hàng</th>
+                                <th class="text-end">Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var monthlyRevenueList = ViewBag.MonthlyRevenue as System.Collections.IEnumerable;
+                            }
+                            @if (monthlyRevenueList != null)
+                            {
+                                bool hasData = false;
+                                @foreach (dynamic item in monthlyRevenueList)
+                                {
+                                    hasData = true;
+                                    <tr>
+                                        <td>
+                                            <strong>Tháng @item.Month/@item.Year</strong>
+                                        </td>
+                                        <td class="text-end">@item.OrderCount</td>
+                                        <td class="text-end"><strong>@item.Revenue.ToString("N0") đ</strong></td>
+                                    </tr>
+                                }
+                                @if (!hasData)
+                                {
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted">
+                                            <i class="bi bi-info-circle"></i> Không có dữ liệu trong năm này
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">
+                                        <i class="bi bi-info-circle"></i> Không có dữ liệu
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Quay lại trang quản trị
+    </a>
+</div>
+

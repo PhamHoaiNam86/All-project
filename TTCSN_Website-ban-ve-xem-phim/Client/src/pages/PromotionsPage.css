@@ -1,0 +1,14 @@
+.promotions-page {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.promotions-content {
+  text-align: center;
+  padding: 3rem;
+  color: var(--gray);
+}
+
+
+
+

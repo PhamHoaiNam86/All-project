@@ -1,0 +1,41 @@
+========================================
+CÁCH CHẠY ỨNG DỤNG - ĐÚNG CÁCH
+========================================
+
+✅ TRONG POWERSHELL:
+   .\chay.bat
+
+✅ TRONG COMMAND PROMPT (CMD):
+   chay.bat
+
+✅ HOẶC DOUBLE-CLICK:
+   Double-click file chay.bat trong File Explorer
+
+========================================
+LƯU Ý QUAN TRỌNG:
+- PowerShell cần: .\chay.bat (có dấu chấm và backslash)
+- CMD chỉ cần: chay.bat
+- Hoặc double-click file chay.bat
+========================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

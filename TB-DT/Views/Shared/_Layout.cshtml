@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Thiết Bị Điện Tử</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/chatbox.css">
+    <style>
+        .product-card { transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .product-img { height: 200px; object-fit: cover; }
+        .carousel-slide {
+            height: 400px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+            width: 100%;
+        }
+        @@media (max-width: 768px) {
+            .carousel-slide, .carousel-item img {
+                height: 250px;
+            }
+        }
+        .footer-sunero {
+            background-color: #0d47a1 !important;
+            color: #ffffff !important;
+        }
+        .footer-sunero ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .footer-sunero ul li {
+            margin-bottom: 8px;
+            color: #ffffff !important;
+        }
+        .footer-sunero ul li::before {
+            content: "• ";
+            margin-right: 5px;
+            font-weight: bold;
+        }
+        .footer-sunero h5 {
+            color: #ffffff !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+                <i class="bi bi-lightning-charge-fill"></i> Thiết Bị Điện Tử
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Home")">Trang chủ</a>
+                    </li>
+                    @if (Context.Session.GetString("IsAdmin") == "True")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Index", "Admin")">Quản trị</a>
+                        </li>
+                    }
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Cart")">
+                            <i class="bi bi-cart3"></i> Giỏ hàng
+                        </a>
+                    </li>
+                    @if (Context.Session.GetInt32("UserId") != null)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("OrderHistory", "Cart")">Đơn hàng</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i> @Context.Session.GetString("FullName")
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Logout", "Auth")">Đăng xuất</a></li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Login", "Auth")">Đăng nhập</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Register", "Auth")">Đăng ký</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slide Banner -->
+    <div id="carouselSlide" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselSlide" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselSlide" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselSlide" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#carouselSlide" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="/images/slides/1.jpg" class="d-block w-100" alt="Slide 1" onerror="this.src='https://via.placeholder.com/1200x400/0d47a1/ffffff?text=Slide+1'">
+            </div>
+            <div class="carousel-item">
+                <img src="/images/slides/2.jpg" class="d-block w-100" alt="Slide 2" onerror="this.src='https://via.placeholder.com/1200x400/1565c0/ffffff?text=Slide+2'">
+            </div>
+            <div class="carousel-item">
+                <img src="/images/slides/3.jpg" class="d-block w-100" alt="Slide 3" onerror="this.src='https://via.placeholder.com/1200x400/1976d2/ffffff?text=Slide+3'">
+            </div>
+            <div class="carousel-item">
+                <img src="/images/slides/4.jpg" class="d-block w-100" alt="Slide 4" onerror="this.src='https://via.placeholder.com/1200x400/42a5f5/ffffff?text=Slide+4'">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselSlide" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselSlide" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <main class="container my-4">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer-sunero text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <!-- Cột 1: SUNERO -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">SUNERO</h5>
+                    <ul>
+                        <li>Giới thiệu SUNERO</li>
+                        <li>Liên hệ Hotline: 0984 101 168</li>
+                        <li>Mail: sunero.vn@gmail.com</li>
+                    </ul>
+                </div>
+
+                <!-- Cột 2: HỖ TRỢ KHÁCH HÀNG -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">HỖ TRỢ KHÁCH HÀNG</h5>
+                    <ul>
+                        <li>Hướng dẫn mua hàng</li>
+                        <li>Chính sách giao hàng & thanh toán</li>
+                        <li>Chính sách bảo hành và đổi trả</li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3: CÔNG TY -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">CÔNG TY CP ĐẦU TƯ VÀ CÔNG NGHỆ THIẾT BỊ ĐIỆN SUNTECH GROUP</h5>
+                    <ul>
+                        <li>Trụ sở: 45Louis VIII-LK29 Khu đô thị - Hoàng Mai- Hà Nội</li>
+                        <li>Địa chỉ văn phòng: Căn số 6- Louis II - Hoàng Mai- Hà Nội</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/js/chatbox.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+
+
+
+
+

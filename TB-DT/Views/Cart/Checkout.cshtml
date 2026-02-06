@@ -1,0 +1,92 @@
+@model List<CartItem>
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<h2><i class="bi bi-credit-card"></i> Thanh toán đơn hàng</h2>
+<hr>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header">
+                <h5>Thông tin giao hàng</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-action="PlaceOrder">
+                    <div class="mb-3">
+                        <label class="form-label">Họ tên người nhận *</label>
+                        <input type="text" name="customerName" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Số điện thoại *</label>
+                        <input type="tel" name="customerPhone" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Địa chỉ giao hàng *</label>
+                        <textarea name="customerAddress" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Ghi chú</label>
+                        <textarea name="notes" class="form-control" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Phương thức thanh toán *</label>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="paymentCOD" value="COD" checked>
+                            <label class="form-check-label" for="paymentCOD">
+                                <i class="bi bi-cash-coin text-success"></i> <strong>Thanh toán khi nhận hàng (COD)</strong>
+                                <small class="d-block text-muted">Thanh toán bằng tiền mặt khi nhận hàng</small>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="paymentVNPay" value="VNPAY">
+                            <label class="form-check-label" for="paymentVNPay">
+                                <i class="bi bi-credit-card text-primary"></i> <strong>Thanh toán qua VNPay</strong>
+                                <small class="d-block text-muted">Thanh toán bằng thẻ ATM, thẻ tín dụng, QR Code</small>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-check-circle"></i> Xác nhận đặt hàng
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">
+                <h5>Đơn hàng của bạn</h5>
+            </div>
+            <div class="card-body">
+                @foreach (var item in Model)
+                {
+                    <div class="d-flex justify-content-between mb-2">
+                        <div>@item.ProductName <small class="text-muted">x@item.Quantity</small></div>
+                        <div>@item.TotalPrice.ToString("N0") đ</div>
+                    </div>
+                }
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <h5>Tổng cộng:</h5>
+                    <h5 class="text-danger">@Model.Sum(c => c.TotalPrice).ToString("N0") đ</h5>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6><i class="bi bi-shield-check text-success"></i> Thanh toán an toàn</h6>
+                <ul class="small mb-0">
+                    <li>COD: Thanh toán khi nhận hàng</li>
+                    <li>VNPay: Bảo mật SSL, hỗ trợ 24/7</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+

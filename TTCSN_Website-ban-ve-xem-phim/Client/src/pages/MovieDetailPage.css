@@ -1,0 +1,310 @@
+.movie-detail-page {
+  min-height: 100vh;
+  padding: 30px 0;
+  background: #0f1419;
+  color: #fff;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.detail-header {
+  padding: 16px 0;
+}
+
+.logo {
+  font-size: 26px;
+  color: #e50914;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo span {
+  color: #fff;
+  margin-left: 6px;
+}
+
+.back-link {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: #e50914;
+}
+
+.detail-card {
+  display: flex;
+  gap: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.poster {
+  width: 320px;
+  flex: 0 0 320px;
+  border-radius: 8px;
+  object-fit: cover;
+  height: auto;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.meta {
+  color: #9aa3ad;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.overview {
+  color: #d1d7db;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.info-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #9aa3ad;
+}
+
+.actions {
+  margin-top: auto;
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  background: #e50914;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 2px solid #e50914;
+  color: #fff;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.08);
+  border-top: 4px solid #e50914;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  background: rgba(229, 9, 20, 0.05);
+  padding: 16px;
+  border-radius: 8px;
+  color: #e50914;
+  text-align: center;
+}
+
+.no-movie {
+  text-align: center;
+  padding: 3rem;
+  color: #9aa3ad;
+}
+
+.no-movie i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.trailer-modal {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.trailer-wrapper {
+  width: 90%;
+  max-width: 900px;
+  background: transparent;
+  border-radius: 8px;
+  position: relative;
+}
+
+.trailer-close {
+  position: absolute;
+  right: 8px;
+  top: -18px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  transition: all 0.3s;
+}
+
+.trailer-close:hover {
+  background: white;
+  transform: scale(1.1);
+}
+
+.trailer-container {
+  position: relative;
+  padding-top: 56.25%;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.trailer-container iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 900px) {
+  .detail-card {
+    flex-direction: column;
+  }
+
+  .poster {
+    width: 100%;
+    height: auto;
+    flex: none;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .info {
+    width: 100%;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .detail-header {
+    padding: 12px 0;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .back-link {
+    font-size: 12px;
+    margin-left: 12px;
+  }
+
+  .detail-card {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .meta {
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .overview {
+    font-size: 14px;
+  }
+
+  .trailer-wrapper {
+    width: 95%;
+  }
+}

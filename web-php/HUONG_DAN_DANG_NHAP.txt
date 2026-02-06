@@ -1,0 +1,38 @@
+========================================
+HƯỚNG DẪN ĐĂNG NHẬP ADMIN
+========================================
+
+1. Truy cập trang đăng nhập:
+   http://localhost:8082/admin/login.php
+
+2. Thông tin đăng nhập mặc định:
+   - Tên đăng nhập: admin
+   - Mật khẩu: admin123
+
+3. Nếu không đăng nhập được:
+   - Trang login sẽ TỰ ĐỘNG tạo tài khoản admin nếu chưa có
+   - Hoặc click vào link "Reset mật khẩu về mặc định" trên trang login
+   - Hoặc truy cập: http://localhost:8082/admin/login.php?reset=1
+
+4. Khởi tạo database (nếu chưa có):
+   - Chạy lệnh: php init_db.php
+   - Hoặc import file database.sql vào MySQL
+
+5. Kiểm tra cấu hình:
+   - Mở file config.php
+   - Đảm bảo MySQL đang chạy trên port 3309
+   - Kiểm tra username và password database
+
+6. Nếu vẫn không đăng nhập được:
+   - Truy cập: http://localhost:8082/admin/debug_login.php
+   - Trang này sẽ kiểm tra và sửa tự động các vấn đề
+   - Xem kết quả để biết lỗi cụ thể
+
+========================================
+LƯU Ý:
+- Đảm bảo MySQL đang chạy
+- Đảm bảo database shop_quan_ao đã được tạo
+- Nếu vẫn không được, kiểm tra file config.php
+- Sử dụng trang debug_login.php để tìm lỗi chi tiết
+
+

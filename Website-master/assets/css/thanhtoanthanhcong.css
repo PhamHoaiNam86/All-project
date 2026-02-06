@@ -1,0 +1,66 @@
+* {
+    box-sizing: border-box; 
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+}
+
+.success-message h3 {
+    color: #006838;
+    font-size: 30px;
+    font-weight: bold;
+    padding-top: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.success-message p {
+    color: #464444;
+    font-size: 20px;
+    font-weight: bold;
+    padding-top: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.button {
+    text-align: center; 
+    margin: 0 auto;
+}
+
+.button a {
+    display: inline-block;
+    background-color: #006838;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    width: 30%; 
+    margin-bottom: 400px;
+    text-align: center; 
+}
+
+.button a:hover {
+    display: inline-block;
+    background-color: #006838;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    width: 30%; /* Nút có chiều rộng bằng 30% */
+    text-align: center; /* Căn giữa nội dung của nút */
+    margin-bottom: 400px;
+}
+

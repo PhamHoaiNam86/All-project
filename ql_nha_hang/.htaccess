@@ -1,0 +1,17 @@
+# Bật rewrite engine
+RewriteEngine On
+
+# Chuyển hướng về index.php nếu file không tồn tại
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Bật hiển thị lỗi (tắt ở production)
+php_flag display_errors On
+php_value error_reporting E_ALL
+
+# Set timezone
+php_value date.timezone "Asia/Ho_Chi_Minh"
+
+# Upload file limits
+php_value upload_max_filesize 10M
+php_value post_max_size 10M

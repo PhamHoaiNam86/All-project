@@ -1,0 +1,26 @@
+# ASP.NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+*.tmp
+*.temp
+
+# Visual Studio
+.vs/
+*.vspscc
+*.vssscc
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# NuGet
+packages/
+*.nupkg
+
+# IIS Express
+*.config.user
+

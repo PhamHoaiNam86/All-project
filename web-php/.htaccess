@@ -1,0 +1,19 @@
+# Apache configuration
+RewriteEngine On
+
+# Redirect to index.php if file doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^product/([0-9]+)$ product.php?id=$1 [L,QSA]
+
+# Security: Prevent access to sensitive files
+<FilesMatch "^(config\.php|database\.sql|init_db\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Enable error reporting (disable in production)
+# php_flag display_errors On
+# php_value error_reporting E_ALL
+
+

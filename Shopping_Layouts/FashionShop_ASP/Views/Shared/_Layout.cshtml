@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewBag.Title - Fashion Shop</title>
+    @Styles.Render("~/Content/css")
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <!--header-->
+    <div class="header">
+        <div class="container">
+            <div class="head">
+                <div class=" logo">
+                    <a href="@Url.Action("Index", "Home")"><img src="~/images/logo.png" alt="Fashion Shop"></a>
+                </div>
+            </div>
+        </div>
+        <div class="header-top">
+            <div class="container">
+                <div class="col-sm-5 col-md-offset-2  header-login">
+                    <ul>
+                        <li><a href="#">Login</a></li>
+                        <li><a href="#">Register</a></li>
+                        <li><a href="#">Checkout</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-sm-5 header-social">
+                    <ul>
+                        <li><a href="#"><i></i></a></li>
+                        <li><a href="#"><i class="ic1"></i></a></li>
+                        <li><a href="#"><i class="ic2"></i></a></li>
+                        <li><a href="#"><i class="ic3"></i></a></li>
+                        <li><a href="#"><i class="ic4"></i></a></li>
+                    </ul>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="head-top">
+                <div class="col-sm-8 col-md-offset-2 h_menu4">
+                    <nav class="navbar nav_bottom" role="navigation">
+                        <div class="navbar-header nav_2">
+                            <button type="button" class="navbar-toggle collapsed navbar-toggle1" data-toggle="collapse" data-target="#bs-megadropdown-tabs">
+                                <span class="sr-only">Toggle navigation</span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                        </div>
+                        <!-- Collect the nav links, forms, and other content for toggling -->
+                        <div class="collapse navbar-collapse" id="bs-megadropdown-tabs">
+                            <ul class="nav navbar-nav nav_1">
+                                <li>@Html.ActionLink("Home", "Index", "Home", null, new { @class = "color" })</li>
+
+                                <li class="dropdown mega-dropdown active">
+                                    <a class="color1" href="#" class="dropdown-toggle" data-toggle="dropdown">Women<span class="caret"></span></a>
+                                    <div class="dropdown-menu ">
+                                        <div class="menu-top">
+                                            <div class="col1">
+                                                <div class="h_nav">
+                                                    <h4>Submenu1</h4>
+                                                    <ul>
+                                                        <li>@Html.ActionLink("Accessories", "Category", "Products", new { category = "women-accessories" }, null)</li>
+                                                        <li>@Html.ActionLink("Bags", "Category", "Products", new { category = "women-bags" }, null)</li>
+                                                        <li>@Html.ActionLink("Caps & Hats", "Category", "Products", new { category = "women-hats" }, null)</li>
+                                                        <li>@Html.ActionLink("Hoodies & Sweatshirts", "Category", "Products", new { category = "women-hoodies" }, null)</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col1">
+                                                <div class="h_nav">
+                                                    <h4>Submenu2</h4>
+                                                    <ul>
+                                                        <li>@Html.ActionLink("Jackets & Coats", "Category", "Products", new { category = "women-jackets" }, null)</li>
+                                                        <li>@Html.ActionLink("Jeans", "Category", "Products", new { category = "women-jeans" }, null)</li>
+                                                        <li>@Html.ActionLink("Jewellery", "Category", "Products", new { category = "women-jewellery" }, null)</li>
+                                                        <li>@Html.ActionLink("Jumpers & Cardigans", "Category", "Products", new { category = "women-jumpers" }, null)</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="dropdown mega-dropdown active">
+                                    <a class="color2" href="#" class="dropdown-toggle" data-toggle="dropdown">Men<span class="caret"></span></a>
+                                    <div class="dropdown-menu mega-dropdown-menu">
+                                        <div class="menu-top">
+                                            <div class="col1">
+                                                <div class="h_nav">
+                                                    <h4>Submenu1</h4>
+                                                    <ul>
+                                                        <li>@Html.ActionLink("Accessories", "Category", "Products", new { category = "men-accessories" }, null)</li>
+                                                        <li>@Html.ActionLink("Bags", "Category", "Products", new { category = "men-bags" }, null)</li>
+                                                        <li>@Html.ActionLink("Caps & Hats", "Category", "Products", new { category = "men-hats" }, null)</li>
+                                                        <li>@Html.ActionLink("Hoodies & Sweatshirts", "Category", "Products", new { category = "men-hoodies" }, null)</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col1">
+                                                <div class="h_nav">
+                                                    <h4>Submenu2</h4>
+                                                    <ul>
+                                                        <li>@Html.ActionLink("Jackets & Coats", "Category", "Products", new { category = "men-jackets" }, null)</li>
+                                                        <li>@Html.ActionLink("Jeans", "Category", "Products", new { category = "men-jeans" }, null)</li>
+                                                        <li>@Html.ActionLink("Jewellery", "Category", "Products", new { category = "men-jewellery" }, null)</li>
+                                                        <li>@Html.ActionLink("Jumpers & Cardigans", "Category", "Products", new { category = "men-jumpers" }, null)</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>@Html.ActionLink("Sale", "Category", "Products", new { category = "sale" }, new { @class = "color3" })</li>
+                                <li>@Html.ActionLink("About", "Index", "About", null, new { @class = "color4" })</li>
+                                <li>@Html.ActionLink("Contact", "Index", "Contact", null, new { @class = "color6" })</li>
+                            </ul>
+                        </div><!-- /.navbar-collapse -->
+                    </nav>
+                </div>
+                <div class="col-sm-2 search-right">
+                    <ul class="heart">
+                        <li>
+                            <a href="#">
+                                <span class="glyphicon glyphicon-heart" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li><a class="play-icon popup-with-zoom-anim" href="#small-dialog"><i class="glyphicon glyphicon-search"> </i></a></li>
+                    </ul>
+                    <div class="cart box_1">
+                        <a href="#">
+                            <h3> <div class="total">
+                                <span class="simpleCart_total"></span></div>
+                                <img src="~/images/cart.png" alt=""/></h3>
+                        </a>
+                        <p><a href="javascript:;" class="simpleCart_empty">Empty Cart</a></p>
+                    </div>
+                    <div class="clearfix"> </div>
+
+                    <!----->
+                    <div id="small-dialog" class="mfp-hide">
+                        <div class="search-top">
+                            <div class="login-search">
+                                <input type="submit" value="">
+                                <input type="text" value="Search.." onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Search..';}">
+                            </div>
+                            <p>Shopin</p>
+                        </div>
+                    </div>
+                    <script>
+                        $(document).ready(function() {
+                            $('.popup-with-zoom-anim').magnificPopup({
+                                type: 'inline',
+                                fixedContentPos: false,
+                                fixedBgPos: true,
+                                overflowY: 'auto',
+                                closeBtnInside: true,
+                                preloader: false,
+                                midClick: true,
+                                removalDelay: 300,
+                                mainClass: 'my-mfp-zoom-in'
+                            });
+                        });
+                    </script>
+                    <!----->
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+
+    @RenderBody()
+
+    <!--//footer-->
+    <div class="footer">
+        <div class="footer-middle">
+            <div class="container">
+                <div class="col-md-3 footer-middle-in">
+                    <a href="@Url.Action("Index", "Home")"><img src="~/images/log.png" alt=""></a>
+                    <p>Suspendisse sed accumsan risus. Curabitur rhoncus, elit vel tincidunt elementum, nunc urna tristique nisi, in interdum libero magna tristique ante. adipiscing varius. Vestibulum dolor lorem.</p>
+                </div>
+
+                <div class="col-md-3 footer-middle-in">
+                    <h6>Information</h6>
+                    <ul class=" in">
+                        <li>@Html.ActionLink("About", "Index", "About")</li>
+                        <li>@Html.ActionLink("Contact Us", "Index", "Contact")</li>
+                        <li><a href="#">Returns</a></li>
+                        <li>@Html.ActionLink("Site Map", "Index", "Contact")</li>
+                    </ul>
+                    <ul class="in in1">
+                        <li><a href="#">Order History</a></li>
+                        <li><a href="#">Wish List</a></li>
+                        <li><a href="#">Login</a></li>
+                    </ul>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-md-3 footer-middle-in">
+                    <h6>Tags</h6>
+                    <ul class="tag-in">
+                        <li><a href="#">Lorem</a></li>
+                        <li><a href="#">Sed</a></li>
+                        <li><a href="#">Ipsum</a></li>
+                        <li><a href="#">Contrary</a></li>
+                        <li><a href="#">Chunk</a></li>
+                        <li><a href="#">Amet</a></li>
+                        <li><a href="#">Omnis</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 footer-middle-in">
+                    <h6>Newsletter</h6>
+                    <span>Sign up for News Letter</span>
+                    <form>
+                        <input type="text" value="Enter your E-mail" onfocus="this.value='';" onblur="if (this.value == '') {this.value ='Enter your E-mail';}">
+                        <input type="submit" value="Subscribe">
+                    </form>
+                </div>
+                <div class="clearfix"> </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <ul class="footer-bottom-top">
+                    <li><a href="#"><img src="~/images/f1.png" class="img-responsive" alt=""></a></li>
+                    <li><a href="#"><img src="~/images/f2.png" class="img-responsive" alt=""></a></li>
+                    <li><a href="#"><img src="~/images/f3.png" class="img-responsive" alt=""></a></li>
+                </ul>
+                <p class="footer-class">&copy; 2025 Fashion Shop. All Rights Reserved | Design by W3layouts</p>
+                <div class="clearfix"> </div>
+            </div>
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="~/Scripts/simpleCart.min.js"> </script>
+    <script src="~/Scripts/jquery.chocolat.js"></script>
+    <link rel="stylesheet" href="~/Content/chocolat.css" type="text/css" media="screen" charset="utf-8">
+    <script type="text/javascript" charset="utf-8">
+        $(function() {
+            $('a.picture').Chocolat();
+        });
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

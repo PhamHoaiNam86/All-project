@@ -1,0 +1,53 @@
+========================================
+CÁCH CHẠY ỨNG DỤNG - ĐƠN GIẢN NHẤT
+========================================
+
+✅ CÁCH NHANH NHẤT:
+
+1. Double-click vào file: chay.bat
+2. Đợi ứng dụng khởi động
+3. Truy cập: http://localhost:8085
+
+✅ HOẶC:
+
+1. Mở Command Prompt (CMD) - KHÔNG phải PowerShell
+2. Di chuyển vào thư mục:
+   cd C:\laragon\www\TB-DT
+3. Chạy:
+   chay.bat
+
+✅ HOẶC CHẠY TRỰC TIẾP:
+
+1. Mở Command Prompt (CMD)
+2. Chạy:
+   cd C:\laragon\www\TB-DT
+   dotnet run --urls "http://localhost:8085"
+
+========================================
+LƯU Ý:
+- Dùng Command Prompt (CMD) thay vì PowerShell
+- Hoặc double-click file chay.bat
+- Không cần refresh PATH nữa!
+========================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

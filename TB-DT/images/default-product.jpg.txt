@@ -1,0 +1,14 @@
+# Placeholder for default product image
+# In production, replace this with an actual image file
+
+Place default-product.jpg here
+
+
+
+
+
+
+
+
+
+

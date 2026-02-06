@@ -1,0 +1,73 @@
+@{
+    ViewBag.Title = "Contact Us";
+}
+
+<!--banner-->
+<div class="banner">
+    <div class="container">
+        <section class="rw-wrapper">
+            <h1 class="rw-sentence">
+                <span>Contact Us</span>
+                <div class="rw-words rw-words-1">
+                    <span>Get In Touch</span>
+                    <span>Customer Support</span>
+                    <span>We're Here to Help</span>
+                </div>
+            </h1>
+        </section>
+    </div>
+</div>
+
+<div class="content">
+    <div class="container">
+        <div class="contact">
+            <div class="contact-in">
+                <h3>Contact Information</h3>
+                <div class="col-md-6 contact-top">
+                    <h4>Info</h4>
+                    <div class="map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.9503398796587!2d-73.9940307!3d40.7191097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a27c396c1d7%3A0x9c312a7b37c97d05!2sCentral%20Park%2C%20New%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1636621658031!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="col-md-6 contact-top">
+                    <h4>Address</h4>
+                    <ul class="social ">
+                        <li><span class="glyphicon glyphicon-home" aria-hidden="true"></span>123 Fashion Street, New York, NY 10001</li>
+                        <li><span class="glyphicon glyphicon-earphone" aria-hidden="true"></span>+1 234 567 8900</li>
+                        <li><span class="glyphicon glyphicon-envelope" aria-hidden="true"></span>info@fashionshop.com</li>
+                    </ul>
+                    <h4>Social Media</h4>
+                    <ul class="social">
+                        <li><a href="#" class="facebook"> </a></li>
+                        <li><a href="#" class="twitter"> </a></li>
+                        <li><a href="#" class="google"> </a></li>
+                        <li><a href="#" class="linkedin"> </a></li>
+                    </ul>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="contact-bottom">
+                <h3>Send us a Message</h3>
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-success">
+                        @ViewBag.Message
+                    </div>
+                }
+                <form action="@Url.Action("SendMessage", "Contact")" method="post">
+                    <div class="col-md-6 in-contact">
+                        <input type="text" name="name" placeholder="Name" required="">
+                        <input type="email" name="email" placeholder="Email" required="">
+                        <input type="text" name="subject" placeholder="Subject">
+                    </div>
+                    <div class="col-md-6 in-contact">
+                        <textarea name="message" placeholder="Message" required=""></textarea>
+                        <input type="submit" value="Send">
+                    </div>
+                    <div class="clearfix"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

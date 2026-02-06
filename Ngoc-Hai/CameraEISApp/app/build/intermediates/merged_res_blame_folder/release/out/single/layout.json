@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-mergeReleaseResources-43:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-mergeReleaseResources-43:\\layout\\fragment_camera.xml",
+        "source": "C:\\Users\\toanl\\.gradle\\daemon\\8.5\\com.example.cameraeis.app-main-45:\\layout\\fragment_camera.xml"
+    },
+    {
+        "merged": "com.example.cameraeis.app-mergeReleaseResources-43:/layout/activity_main.xml",
+        "source": "com.example.cameraeis.app-main-45:/layout/activity_main.xml"
+    }
+]
